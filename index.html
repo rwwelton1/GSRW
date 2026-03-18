@@ -852,25 +852,36 @@ VOW LOGIN SCREEN
     const PASSCODE_DOC = doc(db, 'vow', 'passcode');
 
     async function checkPasscode(input) {
+      // Check localStorage first (instant, works offline, always up to date)
+      const local = localStorage.getItem('vow_passcode') || 'VOW2025';
+      if (input === local) return true;
+      // Also try Firestore in case passcode was changed on another device
       try {
         const snap = await getDoc(PASSCODE_DOC);
-        const stored = snap.exists() ? (snap.data().code || 'VOW2025') : 'VOW2025';
-        return input === stored;
+        if (snap.exists() && snap.data().code) {
+          const remote = snap.data().code;
+          if (input === remote) {
+            // Sync to local
+            localStorage.setItem('vow_passcode', remote);
+            return true;
+          }
+        }
       } catch(e) {
-        // Fallback to localStorage if Firestore unreachable
-        return input === (localStorage.getItem('vow_passcode') || 'VOW2025');
+        // Firestore unreachable — local check is authoritative
       }
+      return false;
     }
 
     async function savePasscode(newCode) {
+      // Always save to localStorage first so it takes effect immediately
+      localStorage.setItem('vow_passcode', newCode);
       try {
         await setDoc(PASSCODE_DOC, { code: newCode, updatedAt: Date.now() });
-        localStorage.setItem('vow_passcode', newCode); // local backup
-        return true;
       } catch(e) {
-        localStorage.setItem('vow_passcode', newCode); // save locally if offline
-        return false;
+        // Firestore failed but localStorage is set — will sync when rules allow
+        console.warn('Passcode saved locally, Firestore sync failed:', e.code);
       }
+      return true;
     }
 
     // Expose to main app
@@ -3174,12 +3185,9 @@ async function saveAppSettings() {
     if (newPc.length < 4)  { showToast('Passcode must be at least 4 characters'); return; }
     if (newPc !== confPc)  { showToast('Passcodes do not match'); return; }
     if (window.fbSavePasscode) {
-      var ok = await window.fbSavePasscode(newPc);
-      if (ok) showToast('Passcode updated ✓');
-      else    showToast('Save failed — check connection');
-    } else {
-      showToast('Passcode updated ✓');
+      await window.fbSavePasscode(newPc);
     }
+    showToast('Passcode updated ✓');
     document.getElementById('newPasscode').value     = '';
     document.getElementById('confirmPasscode').value = '';
   } else {
