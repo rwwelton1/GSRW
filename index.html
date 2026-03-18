@@ -14,7 +14,7 @@
   --forest:#1C3028;--forest2:#243C30;--forest3:#2E5040;
   --forest4:#3A6452;--forest5:#4A7A64;
   --gold:#C4963C;--gold2:#DDB860;--gold3:#EDD080;
-  --text:#1C3028;--muted:#5A6858;--light:#7A8C78;
+  --text:#1C3028;--muted:#3E5048;--light:#526858;
   --his:#1C3028;--hers:#3A6452;
   --surface:#F4F6F2;--bg:#EDEEE8;
 }
@@ -48,7 +48,7 @@ body::after{content:'';position:fixed;top:-80px;left:50%;transform:translateX(-5
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:24px;animation:fadeUp 0.5s 0.15s both}
 .stat-card{background:var(–surface);border-radius:14px;padding:14px 10px;text-align:center;border:1px solid var(–ivory)}
 .stat-val{font-family:‘Cormorant Garamond’,serif;font-size:24px;font-weight:400;line-height:1;margin-bottom:3px}
-.stat-lbl{font-size:7px;letter-spacing:2.5px;color:var(–light)}
+.stat-lbl{font-size:7px;letter-spacing:2.5px;color:var(–muted)}
 
 /* PROFILES */
 .profiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;animation:fadeUp 0.5s 0.2s both}
@@ -67,7 +67,7 @@ body::after{content:'';position:fixed;top:-80px;left:50%;transform:translateX(-5
 .tabs{display:flex;gap:3px;background:var(–ivory);border-radius:12px;padding:3px}
 .tabs-row1{margin-bottom:4px}
 .tabs-row2{}
-.tab-btn{flex:1;padding:9px 4px;border:none;border-radius:10px;cursor:pointer;font-size:9px;letter-spacing:1.5px;font-family:‘Raleway’,sans-serif;font-weight:500;background:transparent;color:var(–light);transition:all 0.2s;white-space:nowrap;min-width:0}
+.tab-btn{flex:1;padding:9px 4px;border:none;border-radius:10px;cursor:pointer;font-size:9.5px;letter-spacing:1px;font-family:‘Raleway’,sans-serif;font-weight:500;background:transparent;color:var(–muted);transition:all 0.2s;white-space:nowrap;min-width:0}
 .tab-btn.active{background:var(–surface);color:var(–forest);box-shadow:0 2px 8px rgba(28,48,40,0.1)}
 .tab-btn:hover:not(.active){color:var(–text)}
 .panel{display:none;animation:fadeUp 0.3s ease both}
@@ -76,7 +76,7 @@ body::after{content:'';position:fixed;top:-80px;left:50%;transform:translateX(-5
 /* SECTION HEADINGS */
 .section-head{margin-bottom:16px}
 .section-title{font-family:‘Cormorant Garamond’,serif;font-size:26px;font-weight:400;letter-spacing:1px;color:var(–forest)}
-.section-sub{font-size:9px;letter-spacing:3px;color:var(–light);margin-top:2px}
+.section-sub{font-size:9px;letter-spacing:3px;color:var(–muted);margin-top:2px}
 
 /* EXERCISE LIST */
 .exercise-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
@@ -370,7 +370,7 @@ body::after{content:'';position:fixed;top:-80px;left:50%;transform:translateX(-5
 
 /* ═══ LINEAR PROGRESS LIST ═══ */
 .pl-row{display:flex;align-items:center;gap:14px;padding:12px 0}
-.pl-row-label{font-size:8px;letter-spacing:2.5px;color:var(–light);min-width:62px;flex-shrink:0}
+.pl-row-label{font-size:8px;letter-spacing:2.5px;color:var(–muted);min-width:62px;flex-shrink:0}
 .pl-divider{height:1px;background:var(–ivory)}
 .pl-macros{display:flex;align-items:center;gap:6px;flex:1;flex-wrap:wrap}
 .pl-macro{display:flex;align-items:baseline;gap:4px}
@@ -413,7 +413,7 @@ body::after{content:'';position:fixed;top:-80px;left:50%;transform:translateX(-5
 .acct-btn.active-hers .acct-avatar{border-color:var(–forest4);background:rgba(58,100,82,0.08)}
 .acct-info{flex:1;min-width:0}
 .acct-name{font-family:‘Cormorant Garamond’,serif;font-size:18px;font-weight:400;color:var(–forest);line-height:1.1;margin-bottom:2px}
-.acct-role{font-size:8px;letter-spacing:2px;color:var(–light)}
+.acct-role{font-size:8px;letter-spacing:2px;color:var(–muted)}
 .acct-btn.active-his .acct-name{color:var(–forest)}
 .acct-btn.active-hers .acct-name{color:var(–forest4)}
 .acct-divider{width:1px;height:32px;background:var(–ivory);flex-shrink:0}
@@ -480,7 +480,7 @@ body::after{content:'';position:fixed;top:-80px;left:50%;transform:translateX(-5
 .timer-start{background:var(–forest);color:var(–gold2)}
 .timer-start:hover{background:var(–forest3)}
 .timer-start.paused{background:rgba(28,48,40,0.08);color:var(–forest);border:1.5px solid var(–ivory)}
-.timer-reset{background:transparent;color:var(–light);border:1.5px solid var(–ivory)}
+.timer-reset{background:transparent;color:var(–muted);border:1.5px solid var(–ivory)}
 .timer-reset:hover{border-color:var(–muted);color:var(–text)}
 
 /* ═══ HISTORY ═══ */
@@ -639,13 +639,13 @@ body::after{content:'';position:fixed;top:-80px;left:50%;transform:translateX(-5
 .modal-title{font-family:‘Cormorant Garamond’,serif;font-size:26px;font-weight:400;color:var(–forest);margin-bottom:4px}
 .modal-sub{font-size:9px;letter-spacing:3px;color:var(–light);margin-bottom:24px}
 .form-group{margin-bottom:18px}
-.form-label{font-size:9px;letter-spacing:2.5px;color:var(–light);display:block;margin-bottom:8px}
+.form-label{font-size:9px;letter-spacing:2.5px;color:var(–muted);display:block;margin-bottom:8px}
 .form-input{width:100%;background:var(–bg);border:1.5px solid var(–ivory);border-radius:10px;padding:12px 14px;font-family:‘Raleway’,sans-serif;font-size:12px;color:var(–text);outline:none;transition:border-color 0.2s}
 .form-input:focus{border-color:var(–gold)}
 .form-select{width:100%;background:var(–bg);border:1.5px solid var(–ivory);border-radius:10px;padding:12px 14px;font-family:‘Raleway’,sans-serif;font-size:12px;color:var(–text);outline:none;cursor:pointer;appearance:none;background-image:url(“data:image/svg+xml,%3Csvg xmlns=‘http://www.w3.org/2000/svg’ width=‘10’ height=‘6’%3E%3Cpath d=‘M0 0l5 6 5-6z’ fill=’%237A8C78’/%3E%3C/svg%3E”);background-repeat:no-repeat;background-position:right 14px center}
 .btn-primary{width:100%;padding:15px;background:var(–forest);color:var(–cream);border:none;border-radius:12px;font-family:‘Raleway’,sans-serif;font-size:10px;letter-spacing:3px;cursor:pointer;transition:all 0.2s;margin-top:8px}
 .btn-primary:hover{background:var(–forest3)}
-.btn-secondary{width:100%;padding:13px;background:transparent;color:var(–light);border:1.5px solid var(–ivory);border-radius:12px;font-family:‘Raleway’,sans-serif;font-size:10px;letter-spacing:3px;cursor:pointer;transition:all 0.2s;margin-top:8px}
+.btn-secondary{width:100%;padding:13px;background:transparent;color:var(–muted);border:1.5px solid var(–ivory);border-radius:12px;font-family:‘Raleway’,sans-serif;font-size:10px;letter-spacing:3px;cursor:pointer;transition:all 0.2s;margin-top:8px}
 .btn-secondary:hover{border-color:var(–muted);color:var(–text)}
 
 /* TOAST */
@@ -806,7 +806,7 @@ VOW LOGIN SCREEN
         setSyncStatus('saved');
       } catch(e) {
         console.error('VOW load error:', e);
-        setSyncStatus('error');
+        // sync error (silent)
       }
     }
 
@@ -842,34 +842,35 @@ VOW LOGIN SCREEN
         setSyncStatus('saved');
       } catch(e) {
         console.error('VOW save error:', e);
-        setSyncStatus('error');
+        // sync error (silent)
       }
     }
 
     // ── Passcode check & load ────────────────────────────────
+    // Passcode stored as a field in Firestore — syncs across all devices
+    // Stored separately from app data so it can be checked before loading
+    const PASSCODE_DOC = doc(db, 'vow', 'passcode');
+
     async function checkPasscode(input) {
       try {
-        const snap = await getDoc(appref());
-        const stored = snap.exists() ? (snap.data().appPasscode || 'VOW2025') : 'VOW2025';
+        const snap = await getDoc(PASSCODE_DOC);
+        const stored = snap.exists() ? (snap.data().code || 'VOW2025') : 'VOW2025';
         return input === stored;
       } catch(e) {
-        // If Firestore unreachable, accept default
-        return input === 'VOW2025';
+        // Fallback to localStorage if Firestore unreachable
+        return input === (localStorage.getItem('vow_passcode') || 'VOW2025');
       }
-    }
-
-    async function loadPasscode() {
-      try {
-        const snap = await getDoc(appref());
-        return snap.exists() ? (snap.data().appPasscode || 'VOW2025') : 'VOW2025';
-      } catch(e) { return 'VOW2025'; }
     }
 
     async function savePasscode(newCode) {
       try {
-        await setDoc(appref(), { appPasscode: newCode }, { merge: true });
+        await setDoc(PASSCODE_DOC, { code: newCode, updatedAt: Date.now() });
+        localStorage.setItem('vow_passcode', newCode); // local backup
         return true;
-      } catch(e) { return false; }
+      } catch(e) {
+        localStorage.setItem('vow_passcode', newCode); // save locally if offline
+        return false;
+      }
     }
 
     // Expose to main app
@@ -908,10 +909,8 @@ VOW LOGIN SCREEN
     <div class="login-divider"></div>
     <form class="login-form" onsubmit="handleLogin(event)">
       <div class="login-field">
-        <label class="login-label">PASSCODE</label>
         <div class="login-pw-wrap">
           <input class="login-input" id="loginPassword" type="password" placeholder="Enter passcode" autocomplete="off" required>
-          <button type="button" class="login-pw-toggle" id="loginPwToggle" onclick="toggleLoginPw()">👁</button>
         </div>
       </div>
       <div class="login-error" id="loginError"></div>
@@ -920,7 +919,7 @@ VOW LOGIN SCREEN
         <span id="loginBtnSpinner" style="display:none">⟳</span>
       </button>
     </form>
-    <div class="login-hint">Default passcode: VOW2025<br>Change it in ✦ EDIT → App Settings</div>
+
   </div>
 </div>
 
